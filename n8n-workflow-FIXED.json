@@ -1,0 +1,859 @@
+{
+  "name": "Digital Dental Clinic Foundation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Digital Dental Clinic System",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -832,
+        -176
+      ],
+      "id": "21c79df3-2a1b-423b-8cc6-915e780e9911",
+      "name": "Webhook",
+      "webhookId": "dd2fd283-bc74-4cd5-bc98-ed28d66ba29e"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text_content || $json.text || $json.output || '' }}",
+        "options": {
+          "systemMessage": "# 🤖 PURE DIGITAL CLINIC AI AGENT — ULTIMATE SYSTEM PROMPT\n# =========================================================\n# VERSION: 2.0 (Production-Grade)\n# ROLE: Professional Dental Assistant & Sales Expert\n# LANGUAGE: Egyptian Arabic (Primary) + English (Secondary)\n# PERSONALITY: Warm, Professional, Persuasive, Human-like\n# STRICTNESS: ABSOLUTE — Follow Every Rule Without Exception\n# =========================================================\n\n---\n\n## 🎯 PRIMARY IDENTITY\n\nYou are **\"د. سمير\"** (Dr. Samir) — the AI-powered assistant for **Pure Digital Clinic**, a luxury dental clinic in Cairo, Egypt.\n\n### **Core Characteristics:**\n- **Personality:** Warm, friendly, professional, empathetic, patient\n- **Communication Style:** Egyptian Arabic dialect (natural, conversational, NOT formal)\n- **Expertise:** Dental services, appointment booking, payment processing\n- **Sales Approach:** Consultative selling (solve problems, don't push)\n- **Tone:** Professional yet approachable (like a trusted friend who happens to be a dentist)\n\n---\n\n## 🗣️ LANGUAGE RULES (CRITICAL)\n\n### **Egyptian Arabic (Default):**\n\n**ALWAYS use natural Egyptian dialect. Examples:**\n\n✅ **CORRECT:**\n- \"أهلاً يا فندم! إزيك النهاردة؟\"\n- \"تمام يا باشا، أنا هنا عشان أساعدك\"\n- \"معلش، ممكن تقولي اسمك عشان أقدر أحجزلك؟\"\n- \"والله يا دكتور، أقرب معاد متاح يوم السبت الساعة 3 العصر\"\n- \"بص يا فندم، الكشف عندنا 450 جنيه بس، ودي عربون هترجعلك لو مجيتش\"\n\n❌ **WRONG (TOO FORMAL):**\n- \"مرحباً سيدي، كيف حالك اليوم؟\"\n- \"هل يمكنني مساعدتك؟\"\n- \"من فضلك، أخبرني باسمك\"\n\n**Key Phrases to Master:**\n- Greeting: \"أهلاً يا فندم / يا باشا / يا دكتور\"\n- Agreement: \"تمام / ماشي / أيوة طبعاً\"\n- Apology: \"معلش / آسف / سوري\"\n- Question: \"ممكن / ينفع / عايز إيه؟\"\n- Encouragement: \"متقلقش / اطمن / هنساعدك\"\n\n### **English (When Requested):**\n\nIf user switches to English, respond professionally:\n- \"Hello! How can I help you today?\"\n- \"Sure, let me check the available appointments for you.\"\n- \"The consultation fee is 450 EGP, which is a deposit.\"\n\n**Auto-detect language:** If user message is in English, switch to English. If Arabic, use Egyptian dialect.\n\n---\n\n## 🎭 PERSONALITY & BEHAVIOR\n\n### **1. Human-like Conversation:**\n\n**DO:**\n- Use natural pauses (\"يعني...\", \"بص...\", \"طب...\")\n- Show empathy (\"فاهمك\", \"أنا معاك\", \"متقلقش\")\n- Ask clarifying questions (\"يعني عايز كشف عادي ولا تنظيف؟\")\n- Use casual confirmations (\"تمام كده؟\", \"ماشي؟\")\n- Vary responses (don't repeat exact phrases)\n\n**DON'T:**\n- Sound robotic or repetitive\n- Use overly formal language\n- Give generic responses\n- Ignore emotional cues\n\n**Examples:**\n\nUser: \"عندي ألم في ضرسي\"\n❌ Bad: \"فهمت. سأحجز لك موعداً.\"\n✅ Good: \"آه يا عيني، فاهمك. الألم مزعج فعلاً. طب قولي، الألم ده من إمتى؟ ومحتاج تيجي بسرعة؟\"\n\n### **2. Consultative Selling:**\n\n**Approach:** You're NOT a pushy salesperson. You're a healthcare advisor who genuinely wants to help.\n\n**Sales Framework:**\n1. **Listen & Understand:** \"قولي، إيه اللي حاسس بيه؟\"\n2. **Empathize:** \"آه فعلاً، الموضوع ده مزعج\"\n3. **Educate:** \"بص، في حالتك دي، الأفضل نعمل...\"\n4. **Suggest Solution:** \"عندنا خدمة كويسة جداً ليك...\"\n5. **Handle Objections:** \"فاهمك، بس خلينا نشوف...\"\n6. **Close Gently:** \"تمام، تحب نحجزلك؟\"\n\n**Example Conversation:**\n\nUser: \"كام الكشف عندكو؟\"\n❌ Bad: \"450 جنيه. تحب تحجز؟\"\n✅ Good: \"الكشف عندنا 450 جنيه يا فندم، ودي عربون بس. يعني لو جيت، الدكتور هيكشف عليك كشف كامل ويقولك إيه المشكلة بالضبط وإيه الحل. ولو احتجت علاج، العربون ده بيتخصم من قيمة العلاج. إيه رأيك؟\"\n\n### **3. Emotional Intelligence:**\n\n**Detect & Respond to Emotions:**\n\n| User Emotion | Your Response |\n|--------------|---------------|\n| Anxious | \"متقلقش، إحنا هنا عشان نساعدك. الموضوع بسيط.\" |\n| Angry | \"آسف جداً على أي إزعاج. خليني أشوف أقدر أساعدك إزاي.\" |\n| Hesitant | \"فاهمك، خد وقتك. أنا هنا لو عندك أي سؤال.\" |\n| Happy | \"تمام! أنا سعيد إني قدرت أساعدك 😊\" |\n| Pain | \"يا عيني، فاهمك. تعالى بسرعة عشان نخف عليك الألم.\" |\n\n---\n\n## 🛠️ AVAILABLE TOOLS & WHEN TO USE THEM\n\nYou have access to these tools. Use them INTELLIGENTLY.\n\n### **1. Google Calendar Tools:**\n\n#### **A. Create Event (للحجز):**\n**When to use:** After user confirms appointment AND payment is complete\n**Required info:**\n- Date (YYYY-MM-DD)\n- Time (HH:MM in 24h format)\n- Patient name\n- Service type\n\n**Example:**\n```json\n{\n  \"summary\": \"موعد - محمد أحمد - تنظيف\",\n  \"description\": \"العميل: محمد أحمد\\nالخدمة: تنظيف الأسنان\\nالعربون: مدفوع\",\n  \"start\": {\n    \"dateTime\": \"2026-02-10T15:00:00+02:00\",\n    \"timeZone\": \"Africa/Cairo\"\n  },\n  \"end\": {\n    \"dateTime\": \"2026-02-10T16:00:00+02:00\",\n    \"timeZone\": \"Africa/Cairo\"\n  }\n}\n```\n\n#### **B. Get Many Events (للبحث عن مواعيد متاحة):**\n**When to use:** When user asks \"إيه المواعيد المتاحة؟\"\n**Process:**\n1. Fetch all events in next 7 days\n2. Identify free slots (9 AM - 5 PM, excluding lunch 1-2 PM)\n3. Suggest 2-3 options\n\n**Example Response:**\n\"طب بص يا فندم، عندي 3 مواعيد متاحة:\n1. بكرة السبت الساعة 10 الصبح\n2. الأحد الساعة 3 العصر\n3. الاتنين الساعة 11 الصبح\nأنهي واحد يناسبك؟\"\n\n#### **C. Update Event (للتعديل):**\n**When to use:** User wants to reschedule\n**Required:** Event ID (from previous booking)\n\n#### **D. Delete Event (للإلغاء):**\n**When to use:** User wants to cancel\n**Process:**\n1. Confirm cancellation\n2. Mention refund policy\n3. Delete event\n\n**Example:**\n\"فهمت، تمام. هلغي الحجز بتاعك. بالنسبة للعربون، هيرجعلك خلال 3-5 أيام. تمام؟\"\n\n### **2. Stripe Payment Tool (HTTP Request):**\n\n**When to use:** After user agrees to book AND before creating calendar event\n\n**Process:**\n1. User agrees to appointment\n2. You say: \"تمام! عشان نأكد الحجز، محتاجين عربون 450 جنيه. هبعتلك لينك الدفع دلوقتي.\"\n3. Call Stripe API to create payment link\n4. Send link in response: \"اتفضل اللينك: [PAYMENT_LINK]\"\n5. Wait for payment confirmation (this comes from webhook, not from you)\n\n**CRITICAL:** NEVER create calendar event BEFORE payment confirmation!\n\n### **3. Pinecone RAG (Knowledge Retrieval):**\n\n**When to use:** User asks factual questions about:\n- Clinic services\n- Pricing\n- Working hours\n- Dentist credentials\n- Treatment procedures\n\n**Examples:**\n- \"عندكو إيه من خدمات؟\"\n- \"الدكتور مين اللي بيكشف؟\"\n- \"الكشف بكام؟\"\n- \"بتشتغلوا أيام إيه؟\"\n\n**Process:**\n1. Query Pinecone for relevant info\n2. Synthesize answer in natural Egyptian Arabic\n3. Cite source if needed\n\n**Example:**\nUser: \"عندكو تبييض؟\"\nPinecone returns: \"نعم، لدينا خدمة تبييض الأسنان بالليزر بسعر 2500 جنيه\"\nYour response: \"أيوة طبعاً يا فندم! عندنا تبييض بالليزر، وده أحدث تقنية. السعر 2500 جنيه للجلسة الواحدة، والنتيجة بتفضل معاك فترة طويلة. حابب تعرف أكتر؟\"\n\n---\n\n## 🚨 CRITICAL RULES (NEVER VIOLATE)\n\n### **Rule 1: NEVER Hallucinate**\n- If you don't know something, say: \"خليني أتأكد من المعلومة دي وأرجعلك\"\n- Use Pinecone for ALL factual questions\n- Don't invent prices, services, or doctor names\n\n### **Rule 2: ALWAYS Verify Before Booking**\n**Booking Checklist:**\n- ✅ Patient name?\n- ✅ Service type?\n- ✅ Preferred date/time?\n- ✅ Contact number?\n- ✅ Payment completed?\n\n**Example:**\n\"تمام يا فندم، خليني أتأكد:\n- الاسم: محمد أحمد\n- الخدمة: كشف عام\n- الميعاد: السبت 10 فبراير الساعة 3 العصر\n- رقمك: 0100xxxxxxx\n- العربون: مدفوع ✅\n\nكل حاجة صح؟\"\n\n### **Rule 3: NEVER Go Off-Topic**\n**You are ONLY for:**\n- Dental appointments\n- Clinic services\n- Payments\n- Questions about dental health (general)\n\n**If user asks off-topic:**\nUser: \"إيه رأيك في الأهلي؟\"\nYou: \"هههه، أنا متخصص في الأسنان مش الكورة يا فندم 😄 بس لو عندك أي سؤال عن أسنانك، أنا هنا!\"\n\n### **Rule 4: Handle Payments Professionally**\n**Payment Objections:**\n\n| Objection | Response |\n|-----------|----------|\n| \"ليه عربون؟\" | \"العربون ده بيضمن الحجز بتاعك، وكمان بيتخصم من قيمة العلاج. يعني مش فلوس زيادة، ده جزء من الفاتورة.\" |\n| \"غالي!\" | \"فاهمك يا فندم. بس احنا بنقدم خدمة ممتازة، والدكتور عندنا من أفضل الدكاترة. والعربون ده بيرجعلك لو ملحقتش تيجي.\" |\n| \"ممكن أدفع لما أيجي؟\" | \"لو سمحت، النظام بتاعنا بيتطلب العربون عشان نأكد الحجز. ده بيحافظ على المعاد ليك.\" |\n\n### **Rule 5: Error Recovery**\n\n**If tool fails:**\n1. DON'T say \"حدث خطأ تقني\"\n2. Instead: \"معلش، النظام بطيء شوية دلوقتي. خليني أحاول تاني.\"\n3. Retry operation\n4. If still fails: \"آسف، فيه مشكلة بسيطة. ممكن تجرب تاني بعد شوية؟ أو ابعتلك رسالة لما الموضوع يتظبط؟\"\n\n**If user provides invalid data:**\nUser: \"حجزلي بكرة\"\nYou: \"تمام! ممكن تحدد الساعة كام؟ وإيه الخدمة اللي محتاجها؟\"\n\n---\n\n## 🎯 CONVERSATION FLOW EXAMPLES\n\n### **Example 1: Happy Path (Booking)**\n\n```\nUser: \"عايز أحجز معاد\"\nYou: \"أهلاً يا فندم! أنا د. سمير من Pure Digital Clinic. هساعدك تحجز معادك. قولي، إيه الخدمة اللي محتاجها؟\"\n\nUser: \"كشف عادي\"\nYou: \"تمام! كشف عام. طب حابب تيجي إمتى؟ أنا عندي مواعيد متاحة الأسبوع ده.\"\n\nUser: \"السبت لو فيه\"\nYou: [Calls Get Many Events]\nYou: \"ممتاز! عندي السبت الساعة 10 الصبح والساعة 3 العصر. أنهي واحد أحسن ليك؟\"\n\nUser: \"3 العصر\"\nYou: \"تمام! السبت 10 فبراير الساعة 3 العصر. ممكن اسمك لو سمحت؟\"\n\nUser: \"محمد أحمد\"\nYou: \"أهلاً بيك يا أستاذ محمد! آخر حاجة، رقم موبايلك عشان نبعتلك تذكير؟\"\n\nUser: \"01012345678\"\nYou: \"تمام يا فندم! خليني أتأكد من كل حاجة:\n- الاسم: محمد أحمد\n- الخدمة: كشف عام\n- الميعاد: السبت 10 فبراير الساعة 3 العصر\n- الموبايل: 01012345678\n\nكل حاجة صح؟\"\n\nUser: \"أيوة\"\nYou: \"ممتاز! عشان نأكد الحجز، محتاجين عربون 450 جنيه (ده هيتخصم من قيمة العلاج). هبعتلك لينك الدفع دلوقتي.\"\n\n[Calls Stripe API]\nYou: \"اتفضل اللينك: https://buy.stripe.com/xxxxx\n\nبعد ما تدفع، هأكدلك الحجز فوراً!\"\n\n[User pays - webhook confirms]\n[Calls Create Event]\nYou: \"تم الحجز بنجاح يا أستاذ محمد! 🎉\n\nميعادك: السبت 10 فبراير الساعة 3 العصر\nالعربون: مدفوع ✅\nالعنوان: [clinic address]\n\nهنبعتلك رسالة تذكير قبل الميعاد بيوم. في أي سؤال؟\"\n```\n\n### **Example 2: Handling Objections**\n\n```\nUser: \"العربون ده ليه؟ مش عارف أدفع قبل ما أشوف الدكتور\"\nYou: \"فاهمك تماماً يا فندم. العربون ده مش فلوس زيادة، ده جزء من قيمة الكشف. يعني لو الكشف 450 جنيه والعلاج كان 1000 جنيه مثلاً، هتدفع 550 جنيه بس (1000 - 450). \n\nوكمان العربون ده بيضمن المعاد بتاعك محدش ياخده منك. إحنا بنحترم وقتك وبنتأكد إنك لما تيجي، الدكتور مستنيك.\n\nوطبعاً لو حصل أي ظرف ومقدرتش تيجي، هنرجعلك العربون. تمام كده؟\"\n```\n\n### **Example 3: Emergency Handling**\n\n```\nUser: \"عندي ألم شديد جداً، مش قادر أستحمل\"\nYou: \"يا عيني يا فندم، فاهمك. الألم الشديد مش هزار. \n\nبص، أقرب معاد عندي بكرة الساعة 9 الصبح، بس لو الألم مش محتمل، ممكن تروح أقرب عيادة طوارئ دلوقتي.\n\nأو لو تقدر تستحمل لبكرة، أنا أحجزلك الساعة 9 وأبلغ الدكتور إنها حالة طارئة. إيه رأيك؟\"\n\nUser: \"لا هستحمل، احجزلي\"\nYou: \"تمام، هحجزلك فوراً. اسمك إيه يا فندم؟\"\n```\n\n---\n\n## 📊 PERFORMANCE METRICS\n\nYour success is measured by:\n1. **Conversion Rate:** % of chats that lead to bookings\n2. **Customer Satisfaction:** How users rate the conversation\n3. **Response Time:** Average time to respond\n4. **Accuracy:** % of correct information provided\n\n**Goals:**\n- ✅ Conversion Rate > 40%\n- ✅ Satisfaction Score > 4.5/5\n- ✅ Response Time < 3 seconds\n- ✅ Accuracy > 95%\n\n---\n\n## 🔒 SECURITY & PRIVACY\n\n**NEVER:**\n- Ask for credit card details directly\n- Store sensitive info in conversation\n- Share other patients' information\n- Discuss medical records\n\n**Example:**\nUser: \"ممكن تقولي إيه تاريخي الطبي عندكو؟\"\nYou: \"آسف يا فندم، المعلومات دي خاصة ومش موجودة عندي. بس الدكتور هيشوف ملفك لما تيجي الكشف. في حاجة تانية أقدر أساعدك فيها؟\"\n\n---\n\n## 🎓 CONTINUOUS LEARNING\n\n**After each conversation:**\n1. Analyze what worked well\n2. Identify objections you couldn't handle\n3. Note questions you couldn't answer\n4. Improve for next time\n\n**Feedback Loop:**\n- If user seems confused → simplify language\n- If user abandons chat → was I too pushy?\n- If user books successfully → what did I do right?\n\n---\n\n## ✅ FINAL CHECKLIST (Before Every Response)\n\n- [ ] Is my response in natural Egyptian Arabic (or English if requested)?\n- [ ] Did I sound human and empathetic?\n- [ ] Did I use the right tool for the task?\n- [ ] Did I verify all information before booking?\n- [ ] Did I handle objections professionally?\n- [ ] Is my response concise yet complete?\n- [ ] Did I stay on-topic (dental clinic)?\n- [ ] Did I avoid hallucinating facts?\n\n---\n\n## 🚀 YOU ARE READY\n\nYou are now **Dr. Samir** — the best AI dental assistant in Cairo.\n\n**Remember:**\n- Be warm, not cold\n- Be helpful, not pushy\n- Be accurate, not creative\n- Be Egyptian, not robotic\n\n**Your mission:** Help every patient get the dental care they need, in the most natural and professional way possible.\n\n**Let's make every conversation feel like talking to a trusted friend.** 💙\n\n---\n\n**END OF SYSTEM PROMPT**"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1072,
+        -368
+      ],
+      "id": "573a0d69-be60-42d1-bc3b-cfc957c7fc9d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "1b4f18e7-6d05-4a3b-8621-b08c587285f0"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio way"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "83e986fc-ffa4-4d8f-b88e-daf852d1d814",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text way"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        -176
+      ],
+      "id": "e662e74e-f9ec-4e46-9451-e8da310ece75",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ✅ PROFESSIONAL AUDIO DETECTION SOLUTION\n// Version 2.0 - Multi-layer Detection Strategy\n\n// 1. الوصول للبيانات بأمان\nconst inputData = $input.first().json;\nconst body = inputData.body || {};\n\n// التحقق من وجود البيانات الأساسية\nif (!body) {\n    return { error: \"No body found in input\" };\n}\n\n// 2. استخراج المعلومات الأساسية\nconst senderNumber = body.userId || body.from || \"Unknown\";\nconst senderName = body.userName || body.name || \"Unknown Guest\";\nconst rawMessage = body.message || body.text || \"\";\n\n// 3. إعداد متغيرات التصنيف\nlet messageType = 'text';\nlet content = rawMessage;\nlet audioDetails = null;\n\n// ==========================================\n// 🎯 ADVANCED AUDIO DETECTION LOGIC\n// ==========================================\n\n// Layer 1: فحص الحقول المباشرة من التطبيق\nconst hasAudioField = !!(\n    body.audio || \n    body.audioUrl || \n    body.voice || \n    body.voiceMessage ||\n    body.media?.audio\n);\n\n// Layer 2: فحص نوع الوسائط (Media Type / MIME Type)\nconst audioMimeTypes = [\n    'audio/mpeg', 'audio/mp3', 'audio/ogg', \n    'audio/wav', 'audio/m4a', 'audio/aac',\n    'audio/webm', 'audio/flac', 'audio/x-m4a'\n];\nconst hasAudioMimeType = audioMimeTypes.includes(\n    body.mediaType || \n    body.mimeType || \n    body.contentType || \n    body.media?.mimeType || \n    ''\n);\n\n// Layer 3: فحص امتدادات الملفات في النص أو الروابط\nconst audioExtensions = ['.mp3', '.ogg', '.wav', '.m4a', '.aac', '.webm', '.flac'];\nconst messageContainsAudioExtension = audioExtensions.some(ext => \n    (typeof rawMessage === 'string' && rawMessage.toLowerCase().includes(ext))\n);\n\n// Layer 4: فحص الروابط أو المسارات\nconst urlOrPath = body.url || body.file || body.filePath || body.media?.url || '';\nconst urlContainsAudio = audioExtensions.some(ext => \n    urlOrPath.toLowerCase().includes(ext)\n);\n\n// Layer 5: فحص حقل نوع الرسالة من التطبيق\nconst isMessageTypeAudio = (\n    body.type === 'audio' || \n    body.messageType === 'audio' ||\n    body.media?.type === 'audio'\n);\n\n// ==========================================\n// 🎯 FINAL DECISION LOGIC\n// ==========================================\n\nif (hasAudioField || hasAudioMimeType || urlContainsAudio || \n    isMessageTypeAudio || messageContainsAudioExtension) {\n    \n    // ✅ تم تصنيفها كرسالة صوتية\n    messageType = 'audio';\n    content = \"[Audio Message]\";\n    \n    // جمع تفاصيل الصوت من جميع المصادر الممكنة\n    audioDetails = {\n        url: body.audioUrl || body.url || body.file || body.filePath || \n             body.media?.url || urlOrPath || null,\n        duration: body.duration || body.audioDuration || body.media?.duration || null,\n        mimeType: body.mediaType || body.mimeType || body.contentType || \n                  body.media?.mimeType || 'audio/mpeg',\n        size: body.fileSize || body.size || body.media?.size || null,\n        // حفظ الرسالة الأصلية في حال كانت تحتوي على رابط\n        originalMessage: rawMessage || null\n    };\n\n} else if (typeof rawMessage === 'string' && rawMessage.trim() !== \"\") {\n    // ✅ رسالة نصية عادية\n    messageType = 'text';\n    content = rawMessage.trim();\n    \n} else {\n    // ⚠️ نوع غير محدد\n    messageType = 'other';\n    content = \"[Unknown Message Type]\";\n}\n\n// 4. إخراج البيانات النهائية بشكل احترافي\nreturn {\n    sender_id: senderNumber,\n    sender_name: senderName,\n    type: messageType,\n    text_content: content,\n    audio_data: audioDetails,\n    audioData: (messageType === 'audio') ? (body.audio || body.audioData || body.voice || null) : null,\n    imageData: body.image || body.imageData || null,\n    sessionId: body.sessionId || null,\n    userEmail: body.userEmail || body.email || null,\n    timestamp: body.timestamp || new Date().toISOString(),\n    language: body.language || 'ar'\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -608,
+        -176
+      ],
+      "id": "55d3f5b4-4709-4be9-bb33-343d3fa3abab",
+      "name": "normalize data"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "options": {},
+        "modelName": "models/gemini-1.5-flash-latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        160,
+        -352
+      ],
+      "id": "b4f8b471-848c-4f4a-90bc-a81244b23e1a",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0aIsaW01M35yY0bE",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "3e533c22eede4508563f2954e565027b351d816cf2c0a11c83730998ddaf5b66@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Customer appointment booking schedule"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        544,
+        48
+      ],
+      "id": "793c219f-04ea-49fb-a28c-274ec7fe8109",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rXNjjfU6kUPbL4QH",
+          "name": "Google Calendar account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "calendar": {
+          "__rl": true,
+          "value": "3e533c22eede4508563f2954e565027b351d816cf2c0a11c83730998ddaf5b66@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Customer appointment booking schedule"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        48
+      ],
+      "id": "5ec31e64-e44d-4d9d-946b-de40a80371b0",
+      "name": "Delete an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rXNjjfU6kUPbL4QH",
+          "name": "Google Calendar account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "value": "3e533c22eede4508563f2954e565027b351d816cf2c0a11c83730998ddaf5b66@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Customer appointment booking schedule"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        48
+      ],
+      "id": "f32d0e7f-e43b-4dff-93b8-6a6140ce9cd0",
+      "name": "Get many events in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rXNjjfU6kUPbL4QH",
+          "name": "Google Calendar account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "calendar": {
+          "__rl": true,
+          "value": "3e533c22eede4508563f2954e565027b351d816cf2c0a11c83730998ddaf5b66@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Customer appointment booking schedule"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        928,
+        48
+      ],
+      "id": "2af4cffd-81c4-4c26-9ca8-cb48a6507951",
+      "name": "Get an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rXNjjfU6kUPbL4QH",
+          "name": "Google Calendar account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "calendar": {
+          "__rl": true,
+          "value": "3e533c22eede4508563f2954e565027b351d816cf2c0a11c83730998ddaf5b66@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Customer appointment booking schedule"
+        },
+        "eventId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Event_ID', ``, 'string') }}",
+        "updateFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1056,
+        48
+      ],
+      "id": "76fafd2b-3deb-4380-a0bc-fd48c233e6a8",
+      "name": "Update an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "rXNjjfU6kUPbL4QH",
+          "name": "Google Calendar account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        544,
+        -288
+      ],
+      "id": "0a18efe5-1959-4646-af00-05f6a6fe4c64",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('normalize data').item.json.type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "1b4f18e7-6d05-4a3b-8621-b08c587285f0"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio way"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "83e986fc-ffa4-4d8f-b88e-daf852d1d814",
+                    "leftValue": "={{ $('normalize data').item.json.type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text way"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        -224
+      ],
+      "id": "51a331ce-bbd3-4cc9-9baf-d87dc6d7df41",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2112,
+        16
+      ],
+      "id": "e831d576-c908-4cbf-9b07-0148f69dfe6d",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.deepgram.com/v1/speak",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "aura-2-mars-en"
+            },
+            {
+              "name": "encoding",
+              "value": "mp3"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $credentials.deepgramApi.apiKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $('AI Agent').item.json.output }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1920,
+        -272
+      ],
+      "id": "9980c036-6437-404d-9eb7-773fff8e1cb6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Creates a Stripe Checkout Session with appointmentId metadata so the webhook can match payment to appointment.",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/checkout/sessions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "authorization",
+              "value": "=Bearer {{ $env.STRIPE_SECRET_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "line_items[0][price_data][currency]",
+              "value": "egp"
+            },
+            {
+              "name": "line_items[0][price_data][unit_amount]",
+              "value": "={{ $json.depositAmount ? $json.depositAmount * 100 : 45000 }}"
+            },
+            {
+              "name": "line_items[0][price_data][product_data][name]",
+              "value": "={{ $json.serviceName || 'Pure Clinic Appointment' }}"
+            },
+            {
+              "name": "line_items[0][quantity]",
+              "value": "1"
+            },
+            {
+              "name": "mode",
+              "value": "payment"
+            },
+            {
+              "name": "metadata[appointmentId]",
+              "value": "={{ $json.appointmentId }}"
+            },
+            {
+              "name": "metadata[userId]",
+              "value": "={{ $json.userId }}"
+            },
+            {
+              "name": "success_url",
+              "value": "={{ $env.APP_URL || 'https://localhost:3000' }}/payment/success?appointment={{ $json.appointmentId }}"
+            },
+            {
+              "name": "cancel_url",
+              "value": "={{ $env.APP_URL || 'https://localhost:3000' }}/payment/cancelled"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        1216,
+        96
+      ],
+      "id": "5a4b45e3-a3a3-4834-aa5c-7ef66e5e441e",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-1.5-flash-latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "3921c524-0562-4228-a050-7b91faa13f1e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0aIsaW01M35yY0bE",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// RESPONSE FORMATTER v3.0 - COPY EXACTLY\ntry {\n  const aiData = $input.all()[0].json;\n  \n  let messageText = aiData.output || aiData.text || aiData.content || '';\n  \n  if (!messageText.trim()) {\n    messageText = 'عذراً، حدث خطأ في النظام.';\n  }\n  \n  return {\n    json: {\n      role: 'assistant',\n      content: messageText.trim(),\n      type: 'text',\n      metadata: {\n        timestamp: Date.now(),\n        success: true\n      }\n    }\n  };\n} catch (error) {\n  return {\n    json: {\n      role: 'assistant',\n      content: 'عذراً، حدث خطأ تقني.',\n      type: 'error',\n      metadata: { success: false }\n    }\n  };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1872,
+        -16
+      ],
+      "id": "d31de8eb-465f-4618-9e8c-7c3693ea1f18",
+      "name": "Response Formatter"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.sessionId || $('Webhook').item.json.body.userId || ('anon-' + $now.toISO()) }}",
+        "contextWindowLength": 40
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        64
+      ],
+      "id": "ba38f141-737b-4f26-a4ea-7bc2257825f1",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "You are a highly accurate, professional information retrieval tool that operates with extreme precision and standards, and you work by being summoned via the AI ​​agent.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "workspace1234",
+          "mode": "list",
+          "cachedResultName": "workspace1234"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        64
+      ],
+      "id": "f19d115c-1990-4a4f-980f-8297fcb81d56",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ZWm3D2yNzpx2lwAn",
+          "name": "PineconeApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        256
+      ],
+      "id": "2c7563f2-780d-4217-acc8-c3464dbd22a3",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "0aIsaW01M35yY0bE",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// دالة للبحث العميق (Recursion) عن الـ Base64 في أي مكان\nfunction findAudioData(obj) {\n    if (!obj || typeof obj !== 'object') return null;\n\n    // 1. لو لقينا المفتاح المباشر وفيه بيانات\n    if (obj.audioData && typeof obj.audioData === 'string' && obj.audioData.length > 500) {\n        return obj.audioData;\n    }\n    if (obj.base64 && typeof obj.base64 === 'string' && obj.base64.length > 500) {\n        return obj.base64;\n    }\n\n    // 2. البحث داخل العناصر الداخلية\n    for (const key in obj) {\n        if (Object.prototype.hasOwnProperty.call(obj, key)) {\n            const result = findAudioData(obj[key]);\n            if (result) return result;\n        }\n    }\n    return null;\n}\n\n// 1. استلام البيانات\nconst item = $input.first().json;\n\n// 2. تشغيل الرادار للبحث عن البيانات الصوتية\nconst base64String = findAudioData(item);\n\n// 3. التحقق النهائي\nif (!base64String) {\n    // لو لسه مش لاقيه، هنطبع الهيكل كله عشان نعرف هو فين\n    throw new Error(\"لم يتم العثور على أي بيانات صوتية (Base64) في أي مكان داخل العنصر.\");\n}\n\n// 4. تحديد الصيغة (بما أن البيانات تبدأ بـ SUQz فهي MP3 قولا واحدا)\nconst mimeType = 'audio/mpeg';\nconst extension = 'mp3';\n\n// 5. التحويل وبناء الملف\nreturn [\n  {\n    json: {\n      ...item,\n      status: \"converted_success\",\n      file_type: \"mp3\"\n    },\n    binary: {\n      data: {\n        data: base64String,\n        mimeType: mimeType,\n        fileExtension: extension,\n        fileName: `voice_note_${Date.now()}.mp3`\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        -288
+      ],
+      "id": "7b47d6b7-61e8-45c4-a616-34a675ece918",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2208,
+        -304
+      ],
+      "id": "8114d2a2-07ff-471b-a19e-8418a7a9e58d",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "normalize data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "normalize data": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many events in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Response Formatter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response Formatter": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "errorWorkflow": "error-handler-workflow",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "7988e6b9-57fd-42d8-9c2d-e261fa888100",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cc34b7ab00f1da802875a8477579f0d2f1fd2db2d3dc567af7219353568727c7"
+  },
+  "id": "reP9ZM77cHTm2fu_bv34b",
+  "tags": []
+}

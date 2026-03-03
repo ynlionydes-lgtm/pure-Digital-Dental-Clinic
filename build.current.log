@@ -1,0 +1,40 @@
+
+> pure-digital-clinic@1.0.0 build
+> prisma generate && next build
+
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v5.22.0) to .\node_modules\@prisma\client in 295ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want real-time updates to your database without manual polling? Discover how with Pulse: https://pris.ly/tip-0-pulse
+
+   ▲ Next.js 15.1.7
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · clientTraceMetadata
+
+   Creating an optimized production build ...
+[@sentry/nextjs] Could not find `onRequestError` hook in instrumentation file. This indicates outdated configuration of the Sentry SDK. Use `Sentry.captureRequestError` to instrument the `onRequestError` hook: https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/#errors-from-nested-react-server-components
+warn  - It seems like you don't have a global error handler set up. It is recommended that you add a global-error.js file with Sentry instrumentation so that React rendering errors are reported to Sentry. Read more: https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/#react-render-errors-in-app-router (you can suppress this warning by setting SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING=1 as environment variable)
+[@sentry/nextjs] DEPRECATION WARNING: It is recommended renaming your `sentry.client.config.ts` file, or moving its content to `instrumentation-client.ts`. When using Turbopack `sentry.client.config.ts` will no longer work. Read more about the `instrumentation-client.ts` file: https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/44) ...
+   Generating static pages (11/44) 
+ ⨯ useSearchParams() should be wrapped in a suspense boundary at page "/auth/login". Read more: https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout
+    at o (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\.next\server\chunks\3217.js:1:28608)
+    at d (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\.next\server\chunks\3217.js:1:45199)
+    at g (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\.next\server\app\auth\login\page.js:1:3444)
+    at nO (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:45959)
+    at nI (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:47734)
+    at nL (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:65533)
+    at nN (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:63164)
+    at n$ (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:46311)
+    at nI (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:47780)
+    at nI (E:\[roject with vs code\pure-v5-ULTIMATE-FINAL\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:20:62515)
+Error occurred prerendering page "/auth/login". Read more: https://nextjs.org/docs/messages/prerender-error
+Export encountered an error on /auth/login/page: /auth/login, exiting the build.
+ ⨯ Next.js build worker exited with code: 1 and signal: null
